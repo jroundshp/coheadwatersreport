@@ -1,0 +1,6 @@
+{
+  "redirects": [
+    { "source": "/eagle-valley-river-conditions.html", "destination": "/#eagle", "permanent": true },
+    { "source": "/eagle-valley-river-conditions", "destination": "/#eagle", "permanent": true }
+  ]
+}
