@@ -9,300 +9,280 @@
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40'%3E%3Crect width='60' height='40' fill='%231d4f91'/%3E%3Crect y='13.33' width='60' height='13.34' fill='%23ffffff'/%3E%3Ccircle cx='22' cy='20' r='10' fill='%23FFD700'/%3E%3Cpath d='M31.2 6.9 A16 16 0 1 0 31.2 33.1 L27.7 28.2 A10 10 0 1 1 27.7 11.8 Z' fill='%23BF0A30'/%3E%3C/svg%3E">
     <style>
         :root {
-            --bg: #f0f4f8;
+            --bg: #eef3f7;
             --card: #ffffff;
-            --primary: #1a3a5c;
+            --primary: #13324f;
             --accent: #2e86ab;
+            --accent-dark: #1f6d8e;
             --accent-light: #e8f4f8;
             --text: #1e293b;
             --text-muted: #64748b;
             --border: #e2e8f0;
             --green: #16a34a;
-            --red: #dc2626;
-            --orange: #ea580c;
+            --orange: #c2410c;
             --co-blue: #1d4f91;
-            --co-red: #bf0a30;
             --co-gold: #ffd24a;
-            --radius: 12px;
-            --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
-            --shadow-lg: 0 4px 12px rgba(0,0,0,0.1);
+            --radius: 14px;
+            --shadow: 0 1px 3px rgba(15,43,70,0.08), 0 4px 14px rgba(15,43,70,0.06);
         }
-
         * { margin: 0; padding: 0; box-sizing: border-box; }
-
+        html { scroll-behavior: smooth; }
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             background: var(--bg);
             color: var(--text);
-            line-height: 1.5;
+            line-height: 1.45;
             -webkit-font-smoothing: antialiased;
+            font-variant-numeric: tabular-nums;
         }
 
-        /* HEADER */
+        /* HEADER (scrolls away; the river strip below it stays) */
         .header {
-            background: linear-gradient(135deg, #0f2b46 0%, #1a4a6e 50%, #1e5a7e 100%);
+            background: linear-gradient(135deg, #0f2b46 0%, #1a4a6e 55%, #1e5a7e 100%);
             color: white;
-            padding: 20px 16px 16px;
+            padding: 22px 16px 18px;
             text-align: center;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
-            border-bottom: 3px solid var(--co-gold);
         }
         .header h1 {
-            font-size: 1.4rem;
-            font-weight: 700;
-            letter-spacing: 0.5px;
+            font-size: 1.35rem;
+            font-weight: 800;
+            letter-spacing: 0.2px;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 10px;
+            gap: 9px;
         }
-        .co-emblem {
-            width: 26px;
-            height: 26px;
-            flex-shrink: 0;
-        }
+        .co-emblem { width: 26px; height: 26px; flex-shrink: 0; }
         .header .subtitle {
-            font-size: 0.8rem;
-            opacity: 0.8;
-            margin-top: 2px;
-        }
-        .header .last-updated {
-            font-size: 0.7rem;
-            opacity: 0.6;
+            font-size: 0.9rem;
+            opacity: 0.85;
             margin-top: 4px;
         }
+        .header .meta-line {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px 12px;
+            margin-top: 10px;
+            font-size: 0.78rem;
+        }
+        .last-updated { opacity: 0.75; }
+        .refresh-btn {
+            background: rgba(255,255,255,0.12);
+            border: 1px solid rgba(255,255,255,0.3);
+            color: white;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .refresh-btn:hover { background: rgba(255,255,255,0.2); }
 
-        /* RIVER NAV TABS */
+        /* RIVER STRIP: sticky jump nav that also shows each river's headline flow */
         .river-nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
             display: flex;
             overflow-x: auto;
-            gap: 6px;
-            padding: 10px 16px;
+            gap: 8px;
+            padding: 10px 12px;
             background: #0d2237;
+            border-top: 3px solid var(--co-gold);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.25);
             -webkit-overflow-scrolling: touch;
             scrollbar-width: none;
+            scroll-snap-type: x proximity;
         }
         .river-nav::-webkit-scrollbar { display: none; }
         .river-nav a {
             flex-shrink: 0;
-            padding: 10px 18px;
-            background: rgba(255,255,255,0.1);
-            color: rgba(255,255,255,0.85);
-            border-radius: 20px;
-            text-decoration: none;
-            font-size: 0.9rem;
-            font-weight: 500;
-            white-space: nowrap;
-            transition: all 0.2s;
-        }
-        .river-nav a:hover {
-            background: var(--accent);
+            scroll-snap-align: start;
+            display: flex;
+            flex-direction: column;
+            min-width: 112px;
+            padding: 7px 14px 8px;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.12);
             color: white;
+            border-radius: 12px;
+            text-decoration: none;
+            transition: background 0.2s;
         }
+        .river-nav a:hover { background: rgba(255,255,255,0.16); }
+        .gl-name { font-size: 0.72rem; font-weight: 600; opacity: 0.8; white-space: nowrap; }
+        .gl-val { font-size: 1.15rem; font-weight: 800; line-height: 1.15; white-space: nowrap; }
+        .gl-val small { font-size: 0.7rem; font-weight: 600; opacity: 0.75; margin-left: 2px; }
+        .gl-where { font-size: 0.66rem; opacity: 0.65; white-space: nowrap; }
         .river-nav a.active, .river-nav a.active:hover {
             background: var(--co-gold);
+            border-color: var(--co-gold);
             color: #0d2237;
-            font-weight: 600;
         }
+        .river-nav a.active .gl-name, .river-nav a.active .gl-where { opacity: 0.85; }
 
-        /* MAIN CONTENT */
+        /* MAIN */
         .content {
-            max-width: 900px;
+            max-width: 760px;
             margin: 0 auto;
-            padding: 12px;
+            padding: 14px 12px 8px;
         }
-
-        /* RIVER SECTION */
         .river-section {
+            background: var(--card);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
             margin-bottom: 16px;
-            scroll-margin-top: 120px;
+            scroll-margin-top: 90px;
         }
         .river-header {
             display: flex;
             align-items: center;
             gap: 12px;
-            padding: 16px 20px;
+            padding: 15px 18px;
             background: var(--primary);
             color: white;
-            border-radius: var(--radius) var(--radius) 0 0;
             border-bottom: 3px solid var(--co-gold);
         }
         .river-icon { font-size: 1.6rem; }
-        .river-header h2 {
-            font-size: 1.5rem;
-            font-weight: 700;
-        }
-        .river-header .region {
-            font-size: 0.95rem;
-            opacity: 0.8;
-            font-weight: 400;
-        }
+        .river-header h2 { font-size: 1.35rem; font-weight: 800; line-height: 1.2; }
+        .river-header .region { display: block; font-size: 0.85rem; opacity: 0.8; margin-top: 2px; }
 
-        /* DATA GRID */
-        .data-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1px;
-            background: var(--border);
-        }
-        .data-card {
-            background: var(--card);
-            padding: 18px 16px;
-            text-align: center;
-        }
-        .data-card.full-width {
-            grid-column: 1 / -1;
-        }
-        .data-label {
-            font-size: 0.68rem;
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
-            color: var(--text-muted);
-            font-weight: 600;
-            margin-bottom: 4px;
-        }
-        .data-value {
-            font-size: 2rem;
-            font-weight: 800;
-            color: var(--primary);
-            line-height: 1.1;
-        }
-        .data-value .unit {
-            font-size: 0.85rem;
-            font-weight: 500;
-            color: var(--text-muted);
-        }
-        .data-value .trend {
-            font-size: 0.85rem;
-            margin-left: 4px;
-        }
-        .trend-up { color: var(--green); }
-        .trend-down { color: var(--red); }
-        .trend-stable { color: var(--text-muted); }
-        .data-sub {
-            font-size: 0.7rem;
-            color: var(--text-muted);
-            margin-top: 2px;
-        }
-
-        /* WEATHER BAR */
-        .weather-bar {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1px;
-            background: var(--border);
-        }
-        .weather-item {
+        /* WEATHER: one slim line per river */
+        .wx {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 18px;
+            padding: 10px 18px;
             background: var(--accent-light);
-            padding: 10px 12px;
-            text-align: center;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.88rem;
         }
-        .weather-item .wx-label {
-            font-size: 0.65rem;
+        .wx-i { display: inline-flex; align-items: baseline; gap: 6px; white-space: nowrap; }
+        .wx-k {
+            font-size: 0.68rem;
             text-transform: uppercase;
             letter-spacing: 0.5px;
-            color: var(--accent);
-            font-weight: 600;
+            font-weight: 700;
+            color: var(--accent-dark);
         }
-        .weather-item .wx-value {
-            font-size: 1.1rem;
+        .wx-i b { color: var(--primary); font-weight: 700; }
+
+        /* GAUGE ROWS: one row per gauge, readings side by side */
+        .g-head { display: none; }
+        .g-row {
+            padding: 14px 18px 15px;
+            border-bottom: 1px solid var(--border);
+        }
+        .g-row:last-child { border-bottom: none; }
+        .g-name {
+            display: block;
+            color: inherit;
+            text-decoration: none;
+            margin-bottom: 10px;
+        }
+        .g-title {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 1.05rem;
             font-weight: 700;
             color: var(--primary);
         }
-        .weather-item .wx-detail {
-            font-size: 0.65rem;
+        .g-name:hover .g-title { color: var(--accent-dark); text-decoration: underline; }
+        .g-where, .g-time, .g-note {
+            font-size: 0.78rem;
             color: var(--text-muted);
         }
+        .g-where, .g-note { margin-left: 15px; }
+        .g-where::after { content: ' · '; }
+        .g-time:empty, .g-where:has(+ .g-time:empty)::after { content: none; }
+        .g-note { display: block; font-style: italic; }
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #cbd5e1;
+            flex-shrink: 0;
+        }
+        .dot.fresh { background: var(--green); }
+        .dot.old { background: #f59e0b; }
+        .dot.off { background: #cbd5e1; }
 
-        /* WEBCAM SECTION */
-        .webcam-bar {
+        .g-stats { display: grid; gap: 8px; }
+        .cols-2 .g-stats { grid-template-columns: repeat(2, 1fr); }
+        .cols-3 .g-stats { grid-template-columns: repeat(3, 1fr); }
+        .stat {
+            background: #f6f9fb;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 8px 10px 9px;
+            min-width: 0;
+        }
+        .s-label {
+            display: block;
+            font-size: 0.66rem;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+        .s-val {
+            display: block;
+            font-size: 1.55rem;
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1.15;
+            margin-top: 2px;
+            white-space: nowrap;
+        }
+        .cols-3 .s-val { font-size: 1.35rem; }
+        .s-val .unit { font-size: 0.75rem; font-weight: 600; color: var(--text-muted); margin-left: 2px; }
+        .s-val .none { font-size: 0.85rem; font-weight: 600; color: var(--text-muted); white-space: normal; }
+        .s-val .error-msg { font-size: 0.85rem; font-weight: 600; color: var(--orange); }
+        .s-val .na { color: #b6c2d0; font-weight: 700; }
+        .s-val.stale { color: #94a3b8; }
+        .s-trend { display: block; font-size: 0.72rem; font-weight: 600; color: var(--text-muted); margin-top: 1px; }
+        .s-trend.up, .s-trend.down { color: var(--accent-dark); }
+
+        /* Loading placeholder */
+        .skel {
+            display: inline-block;
+            width: 62px;
+            height: 1.1em;
+            border-radius: 6px;
+            vertical-align: middle;
+            background: linear-gradient(90deg, #e6edf3 25%, #f3f7fa 50%, #e6edf3 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.2s infinite linear;
+        }
+        @keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+
+        .sec-foot {
+            padding: 12px 18px 14px;
+            border-top: 1px solid var(--border);
+            background: #fbfdfe;
+        }
+        .cam-btn {
             display: flex;
             align-items: center;
-            justify-content: space-between;
-            background: var(--card);
-            padding: 10px 16px;
-            border-top: 1px solid var(--border);
-        }
-        .webcam-bar .cam-label {
-            font-size: 0.75rem;
-            color: var(--text-muted);
-        }
-        .webcam-bar a {
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-            padding: 5px 12px;
+            justify-content: center;
+            gap: 6px;
+            width: 100%;
+            padding: 11px 14px;
             background: var(--accent);
             color: white;
-            border-radius: 6px;
+            border-radius: 10px;
             text-decoration: none;
-            font-size: 0.75rem;
+            font-size: 0.9rem;
             font-weight: 600;
-            transition: background 0.2s;
         }
-        .webcam-bar a:hover { background: #256d8e; }
+        .cam-btn:hover { background: var(--accent-dark); }
+        .no-cam { display: block; text-align: center; font-size: 0.85rem; color: var(--text-muted); }
 
-        /* GAUGE LINK */
-        .gauge-link {
-            display: block;
-            background: var(--card);
-            padding: 8px 16px;
-            text-align: center;
-            border-top: 1px solid var(--border);
-            border-radius: 0 0 var(--radius) var(--radius);
-            font-size: 0.7rem;
-            color: var(--accent);
-            text-decoration: none;
-        }
-        .gauge-link:hover { background: var(--accent-light); }
-
-        /* MULTI-GAUGE */
-        .gauge-tabs {
-            display: flex;
-            gap: 1px;
-            background: var(--border);
-        }
-        .gauge-tab {
-            flex: 1;
-            padding: 6px;
-            text-align: center;
-            font-size: 0.68rem;
-            font-weight: 600;
-            cursor: pointer;
-            background: var(--card);
-            border: none;
-            color: var(--text-muted);
-            transition: all 0.2s;
-        }
-        .gauge-tab.active {
-            background: var(--accent-light);
-            color: var(--accent);
-        }
-
-        /* LOADING / ERROR */
-        .loading {
-            color: var(--text-muted);
-            font-size: 1.2rem;
-        }
-        .loading::after {
-            content: '';
-            animation: dots 1.5s steps(3, end) infinite;
-        }
-        @keyframes dots {
-            0% { content: ''; }
-            33% { content: '.'; }
-            66% { content: '..'; }
-            100% { content: '...'; }
-        }
-        .error-msg {
-            color: var(--orange);
-            font-size: 0.8rem;
-        }
-
-        /* COLORADO FLAG WATERMARK — sits behind the white cards, only visible in page-background gaps */
+        /* COLORADO FLAG WATERMARK */
         .co-watermark {
             position: fixed;
             right: -8vmin;
@@ -320,100 +300,71 @@
         /* FOOTER */
         .footer {
             text-align: center;
-            padding: 20px 16px;
-            font-size: 0.7rem;
+            padding: 18px 16px 26px;
+            font-size: 0.75rem;
             color: var(--text-muted);
         }
-        .footer a { color: var(--accent); }
-        .footer .made-in-co {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-        }
-        .footer .made-in-co svg {
-            width: 18px;
-            height: 12px;
-            border-radius: 2px;
-            box-shadow: 0 0 0 1px var(--border);
-        }
-
-        /* MOBILE-FIRST: phones (default) */
-        @media (max-width: 420px) {
-            .header h1 { font-size: 1.2rem; }
-            .co-emblem { width: 22px; height: 22px; }
-            .river-header h2 { font-size: 1.3rem; }
-            .river-header .region { font-size: 0.85rem; }
-            .data-value { font-size: 2.2rem; }
-            .river-nav a { padding: 8px 16px; font-size: 0.85rem; }
-            .weather-bar { grid-template-columns: repeat(3, 1fr); }
-            .weather-item { padding: 10px 6px; }
-            .webcam-bar { flex-wrap: wrap; gap: 8px; }
-            .webcam-bar a { width: 100%; text-align: center; padding: 10px; font-size: 0.85rem; }
-            .multi-gauge .gauge-group { padding: 14px 8px; }
-            .multi-gauge .gauge-group .data-value { font-size: 1.8rem; }
-            .gauge-link { padding: 12px 16px; font-size: 0.8rem; }
-        }
-
-        /* RESPONSIVE: tablets and up */
-        @media (min-width: 600px) {
-            .content { padding: 20px; }
-            .river-section { margin-bottom: 24px; }
-            .data-value { font-size: 2.6rem; }
-            .weather-bar { grid-template-columns: repeat(4, 1fr); }
-            .river-header h2 { font-size: 1.6rem; }
-        }
-
-        /* STATUS DOT */
-        .status-dot {
-            display: inline-block;
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            margin-right: 4px;
-            vertical-align: middle;
-        }
-        .status-dot.live { background: var(--green); animation: pulse 2s infinite; }
-        .status-dot.error { background: var(--orange); }
-        @keyframes pulse {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.5; }
-        }
-
-        /* MULTIPLE GAUGES DISPLAY */
-        .multi-gauge {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1px;
-            background: var(--border);
-        }
-        .multi-gauge .gauge-group {
+        .footer p + p { margin-top: 5px; }
+        .footer a { color: var(--accent-dark); }
+        .footer .legend {
+            max-width: 560px;
+            margin: 0 auto 12px;
+            padding: 10px 14px;
             background: var(--card);
-            padding: 12px;
-            text-align: center;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            line-height: 1.6;
         }
-        .multi-gauge .gauge-group .gauge-name {
-            font-size: 0.65rem;
-            color: var(--accent);
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            margin-bottom: 6px;
+        .footer .legend .dot { display: inline-block; vertical-align: middle; margin: 0 3px 0 8px; }
+        .footer .made-in-co { display: inline-flex; align-items: center; gap: 6px; }
+        .footer .made-in-co svg { width: 18px; height: 12px; border-radius: 2px; box-shadow: 0 0 0 1px var(--border); }
+
+        /* Small phones */
+        @media (max-width: 380px) {
+            .g-row { padding: 12px 14px; }
+            .cols-3 .s-val { font-size: 1.15rem; }
+            .stat { padding: 7px 8px 8px; }
         }
 
-        /* REFRESH BUTTON */
-        .refresh-btn {
-            background: none;
-            border: 1px solid rgba(255,255,255,0.3);
-            color: rgba(255,255,255,0.8);
-            padding: 3px 10px;
-            border-radius: 4px;
-            font-size: 0.7rem;
-            cursor: pointer;
-            margin-top: 4px;
+        /* Tablet and up: gauge rows become a table */
+        @media (min-width: 640px) {
+            .content { padding: 20px 20px 8px; }
+            .river-section { margin-bottom: 22px; }
+            .g-head {
+                display: grid;
+                gap: 12px;
+                padding: 8px 18px;
+                font-size: 0.66rem;
+                text-transform: uppercase;
+                letter-spacing: 0.6px;
+                font-weight: 700;
+                color: var(--text-muted);
+                border-bottom: 1px solid var(--border);
+            }
+            .g-head.cols-2, .cols-2.g-row { grid-template-columns: minmax(0, 1.3fr) 1fr 1fr; }
+            .g-head.cols-3, .cols-3.g-row { grid-template-columns: minmax(0, 1.3fr) 1fr 1fr 1fr; }
+            .g-row { display: grid; gap: 12px; align-items: center; }
+            .g-name { margin-bottom: 0; }
+            .g-where, .g-time { display: block; }
+            .g-time { margin-left: 15px; }
+            .g-where::after { content: none; }
+            .g-stats { display: contents; }
+            .stat { background: none; border: none; padding: 0; }
+            .stat .s-label { display: none; }
+            .s-val, .cols-3 .s-val { font-size: 1.6rem; }
         }
-        .refresh-btn:hover {
-            background: rgba(255,255,255,0.1);
-            color: white;
+
+        /* Desktop: two rivers side by side */
+        @media (min-width: 1100px) {
+            .content {
+                max-width: 1240px;
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 22px;
+                align-items: start;
+            }
+            .river-section { margin-bottom: 0; }
+            .river-nav { justify-content: center; }
         }
     </style>
   <meta property="og:type" content="website">
@@ -430,370 +381,219 @@
 
 <div class="co-watermark" aria-hidden="true"></div>
 
-<div class="header">
+<header class="header">
     <h1>
         <svg class="co-emblem" viewBox="0 0 100 100" aria-hidden="true">
             <circle cx="50" cy="50" r="26" fill="#FFD700"/>
             <path d="M74.1 15.6 A42 42 0 1 0 74.1 84.4 L64.9 71.3 A26 26 0 1 1 64.9 28.7 Z" fill="#BF0A30"/>
         </svg>
-        CO HEADWATERS REPORT
+        CO Headwaters Report
     </h1>
-    <div class="subtitle">Real-Time River Conditions — Central Colorado</div>
-    <div class="last-updated" id="lastUpdated">Loading data...</div>
-    <button class="refresh-btn" onclick="refreshAll()">↻ Refresh</button>
-</div>
+    <div class="subtitle">Live flows, water temps &amp; weather · Central Colorado</div>
+    <div class="meta-line">
+        <span class="last-updated" id="lastUpdated">Loading data…</span>
+        <button class="refresh-btn" onclick="refreshAll()">↻ Refresh</button>
+    </div>
+</header>
 
-<nav class="river-nav" id="riverNav">
-    <a href="#eagle">Eagle River</a>
-    <a href="#upper-co">Upper Colorado</a>
-    <a href="#co-glenwood">CO River — Glenwood</a>
-    <a href="#roaring-fork">Roaring Fork</a>
-    <a href="#yampa">Yampa River</a>
+<nav class="river-nav" id="riverNav" aria-label="Rivers">
+    <a href="#eagle"><span class="gl-name">Eagle River</span><span class="gl-val" id="gl-eagle">—</span><span class="gl-where" id="gl-eagle-where">&nbsp;</span></a>
+    <a href="#upper-co"><span class="gl-name">Upper Colorado</span><span class="gl-val" id="gl-upper-co">—</span><span class="gl-where" id="gl-upper-co-where">&nbsp;</span></a>
+    <a href="#co-glenwood"><span class="gl-name">Colorado · Glenwood</span><span class="gl-val" id="gl-co-glenwood">—</span><span class="gl-where" id="gl-co-glenwood-where">&nbsp;</span></a>
+    <a href="#roaring-fork"><span class="gl-name">Roaring Fork</span><span class="gl-val" id="gl-roaring-fork">—</span><span class="gl-where" id="gl-roaring-fork-where">&nbsp;</span></a>
+    <a href="#yampa"><span class="gl-name">Yampa River</span><span class="gl-val" id="gl-yampa">—</span><span class="gl-where" id="gl-yampa-where">&nbsp;</span></a>
 </nav>
 
 <main class="content">
 
-    <!-- EAGLE RIVER -->
     <section class="river-section" id="eagle">
         <div class="river-header">
-            <span class="river-icon">🏔️</span>
+            <span class="river-icon" aria-hidden="true">🏔️</span>
             <div>
                 <h2>Eagle River</h2>
-                <span class="region">Minturn / Avon / Wolcott / Gypsum</span>
+                <span class="region">Minturn → Avon → Wolcott → Gypsum</span>
             </div>
         </div>
-        <div class="weather-bar" id="weather-eagle">
-            <div class="weather-item"><div class="wx-label">Now</div><div class="wx-value" id="wx-eagle-temp">—</div></div>
-            <div class="weather-item"><div class="wx-label">Wind</div><div class="wx-value" id="wx-eagle-wind">—</div></div>
-            <div class="weather-item"><div class="wx-label">Precip</div><div class="wx-value" id="wx-eagle-precip">—</div></div>
-        </div>
-        <div class="multi-gauge">
-            <div class="gauge-group">
-                <div class="gauge-name">Minturn (Upper)</div>
-                <div class="data-label">Flow (CFS)</div>
-                <div class="data-value" id="flow-09064600"><span class="loading">—</span></div>
-                <div class="data-sub" id="flow-time-09064600"></div>
+        <div class="wx"><span class="wx-i"><span class="wx-k">Air</span><b id="wx-eagle-temp">—</b></span><span class="wx-i"><span class="wx-k">Wind</span><b id="wx-eagle-wind">—</b></span><span class="wx-i"><span class="wx-k">Precip chance</span><b id="wx-eagle-precip">—</b></span></div>
+        <div class="gauges">
+            <div class="g-head cols-2"><span>Gauge</span><span>Flow</span><span>Water</span></div>
+            <div class="g-row cols-2">
+                <a class="g-name" href="https://waterdata.usgs.gov/monitoring-location/09064600/" target="_blank" rel="noopener" title="USGS gauge 09064600">
+                    <span class="g-title"><span class="dot" id="dot-09064600"></span>Minturn</span>
+                    <span class="g-where">Upper river</span>
+                    <span class="g-time" id="time-09064600"></span>
+                </a>
+                <div class="g-stats"><div class="stat"><span class="s-label">Flow</span><span class="s-val" id="flow-09064600"><span class="skel"></span></span><span class="s-trend" id="trend-09064600"></span></div><div class="stat"><span class="s-label">Water</span><span class="s-val" id="temp-09064600"><span class="skel"></span></span></div></div>
             </div>
-            <div class="gauge-group">
-                <div class="gauge-name">Avon / Edwards</div>
-                <div class="data-label">Flow (CFS)</div>
-                <div class="data-value" id="flow-09067020"><span class="loading">—</span></div>
-                <div class="data-sub" id="flow-time-09067020"></div>
+            <div class="g-row cols-2">
+                <a class="g-name" href="https://waterdata.usgs.gov/monitoring-location/09067020/" target="_blank" rel="noopener" title="USGS gauge 09067020">
+                    <span class="g-title"><span class="dot" id="dot-09067020"></span>Avon / Edwards</span>
+                    <span class="g-where">Mid valley</span>
+                    <span class="g-time" id="time-09067020"></span>
+                </a>
+                <div class="g-stats"><div class="stat"><span class="s-label">Flow</span><span class="s-val" id="flow-09067020"><span class="skel"></span></span><span class="s-trend" id="trend-09067020"></span></div><div class="stat"><span class="s-label">Water</span><span class="s-val"><span class="na" title="No sensor at this gauge">–</span></span></div></div>
             </div>
-            <div class="gauge-group">
-                <div class="gauge-name">Below Milk Cr / Wolcott</div>
-                <div class="data-label">Flow (CFS)</div>
-                <div class="data-value" id="flow-394220106431500"><span class="loading">—</span></div>
-                <div class="data-sub" id="flow-time-394220106431500"></div>
+            <div class="g-row cols-2">
+                <a class="g-name" href="https://waterdata.usgs.gov/monitoring-location/USGS-394220106431500/" target="_blank" rel="noopener" title="USGS gauge 394220106431500">
+                    <span class="g-title"><span class="dot" id="dot-394220106431500"></span>Wolcott</span>
+                    <span class="g-where">Below Milk Creek</span>
+                    <span class="g-time" id="time-394220106431500"></span>
+                </a>
+                <div class="g-stats"><div class="stat"><span class="s-label">Flow</span><span class="s-val" id="flow-394220106431500"><span class="skel"></span></span><span class="s-trend" id="trend-394220106431500"></span></div><div class="stat"><span class="s-label">Water</span><span class="s-val" id="temp-394220106431500"><span class="skel"></span></span></div></div>
             </div>
-            <div class="gauge-group">
-                <div class="gauge-name">Below Gypsum</div>
-                <div class="data-label">Flow (CFS)</div>
-                <div class="data-value" id="flow-09070000"><span class="loading">—</span></div>
-                <div class="data-sub" id="flow-time-09070000"></div>
+            <div class="g-row cols-2">
+                <a class="g-name" href="https://waterdata.usgs.gov/monitoring-location/09070050/" target="_blank" rel="noopener" title="USGS gauge 09070050">
+                    <span class="g-title"><span class="dot" id="dot-09070050"></span>Gypsum</span>
+                    <span class="g-where">Price Lane Bridge</span>
+                    <span class="g-time" id="time-09070050"></span>
+                </a>
+                <div class="g-stats"><div class="stat"><span class="s-label">Flow</span><span class="s-val"><span class="na" title="No sensor at this gauge">–</span></span></div><div class="stat"><span class="s-label">Water</span><span class="s-val" id="temp-09070050"><span class="skel"></span></span></div></div>
             </div>
-            <div class="gauge-group">
-                <div class="gauge-name">Minturn (Upper)</div>
-                <div class="data-label">Water Temp</div>
-                <div class="data-value" id="temp-09064600"><span class="loading">—</span></div>
-                <div class="data-sub" id="temp-time-09064600"></div>
-            </div>
-            <div class="gauge-group">
-                <div class="gauge-name">Below Milk Cr / Wolcott</div>
-                <div class="data-label">Water Temp</div>
-                <div class="data-value" id="temp-394220106431500"><span class="loading">—</span></div>
-                <div class="data-sub" id="temp-time-394220106431500"></div>
-            </div>
-            <div class="gauge-group">
-                <div class="gauge-name">Gypsum (Price Lane)</div>
-                <div class="data-label">Water Temp</div>
-                <div class="data-value" id="temp-09070050"><span class="loading">—</span></div>
-                <div class="data-sub" id="temp-time-09070050"></div>
+            <div class="g-row cols-2">
+                <a class="g-name" href="https://waterdata.usgs.gov/monitoring-location/09070000/" target="_blank" rel="noopener" title="USGS gauge 09070000">
+                    <span class="g-title"><span class="dot" id="dot-09070000"></span>Below Gypsum</span>
+                    <span class="g-where">Lower river</span>
+                    <span class="g-time" id="time-09070000"></span>
+                </a>
+                <div class="g-stats"><div class="stat"><span class="s-label">Flow</span><span class="s-val" id="flow-09070000"><span class="skel"></span></span><span class="s-trend" id="trend-09070000"></span></div><div class="stat"><span class="s-label">Water</span><span class="s-val"><span class="na" title="No sensor at this gauge">–</span></span></div></div>
             </div>
         </div>
-        <div class="webcam-bar">
-            <span class="cam-label">📷 CDOT I-70 at Dowd Junction</span>
-            <a href="https://www.cotrip.org/map#/camera?camera=10347&zoom=15" target="_blank">View Cam ↗</a>
-        </div>
-        <div style="display:flex; gap:1px; background:var(--border);">
-            <a class="gauge-link" style="flex:1; border-radius:0 0 0 var(--radius);" href="https://waterdata.usgs.gov/monitoring-location/09064600/" target="_blank">
-                <span class="status-dot live"></span> 09064600 — Minturn
-            </a>
-            <a class="gauge-link" style="flex:1;" href="https://waterdata.usgs.gov/monitoring-location/09067020/" target="_blank">
-                <span class="status-dot live"></span> 09067020 — Avon
-            </a>
-            <a class="gauge-link" style="flex:1;" href="https://waterdata.usgs.gov/monitoring-location/USGS-394220106431500/" target="_blank">
-                <span class="status-dot live"></span> Wolcott
-            </a>
-            <a class="gauge-link" style="flex:1;" href="https://waterdata.usgs.gov/monitoring-location/09070000/" target="_blank">
-                <span class="status-dot live"></span> 09070000 — Gypsum
-            </a>
-            <a class="gauge-link" style="flex:1; border-radius:0 0 var(--radius) 0;" href="https://waterdata.usgs.gov/monitoring-location/09070050/" target="_blank">
-                <span class="status-dot live"></span> 09070050 — Price Lane
-            </a>
-        </div>
+        <div class="sec-foot"><a class="cam-btn" href="https://www.cotrip.org/map#/camera?camera=10347&zoom=15" target="_blank" rel="noopener">📷 CDOT I-70 cam at Dowd Junction <span aria-hidden="true">↗</span></a></div>
     </section>
 
-    <!-- UPPER COLORADO -->
     <section class="river-section" id="upper-co">
         <div class="river-header">
-            <span class="river-icon">🌊</span>
+            <span class="river-icon" aria-hidden="true">🌊</span>
             <div>
                 <h2>Upper Colorado River</h2>
                 <span class="region">Kremmling / Pumphouse → State Bridge / Catamount</span>
             </div>
         </div>
-        <div class="weather-bar" id="weather-upper-co">
-            <div class="weather-item"><div class="wx-label">Now</div><div class="wx-value" id="wx-upper-co-temp">—</div></div>
-            <div class="weather-item"><div class="wx-label">Wind</div><div class="wx-value" id="wx-upper-co-wind">—</div></div>
-            <div class="weather-item"><div class="wx-label">Precip</div><div class="wx-value" id="wx-upper-co-precip">—</div></div>
-        </div>
-        <div class="multi-gauge">
-            <div class="gauge-group">
-                <div class="gauge-name">Nr Kremmling / Pumphouse</div>
-                <div class="data-label">Flow (CFS)</div>
-                <div class="data-value" id="flow-09058000"><span class="loading">—</span></div>
-                <div class="data-sub" id="flow-time-09058000"></div>
+        <div class="wx"><span class="wx-i"><span class="wx-k">Air</span><b id="wx-upper-co-temp">—</b></span><span class="wx-i"><span class="wx-k">Wind</span><b id="wx-upper-co-wind">—</b></span><span class="wx-i"><span class="wx-k">Precip chance</span><b id="wx-upper-co-precip">—</b></span></div>
+        <div class="gauges">
+            <div class="g-head cols-3"><span>Gauge</span><span>Flow</span><span>Water</span><span>Turbidity</span></div>
+            <div class="g-row cols-3">
+                <a class="g-name" href="https://waterdata.usgs.gov/monitoring-location/09058000/" target="_blank" rel="noopener" title="USGS gauge 09058000">
+                    <span class="g-title"><span class="dot" id="dot-09058000"></span>Kremmling</span>
+                    <span class="g-where">Pumphouse area</span>
+                    <span class="g-time" id="time-09058000"></span>
+                </a>
+                <div class="g-stats"><div class="stat"><span class="s-label">Flow</span><span class="s-val" id="flow-09058000"><span class="skel"></span></span><span class="s-trend" id="trend-09058000"></span></div><div class="stat"><span class="s-label">Water</span><span class="s-val" id="temp-09058000"><span class="skel"></span></span></div><div class="stat"><span class="s-label">Turbidity</span><span class="s-val" id="turb-09058000"><span class="skel"></span></span></div></div>
             </div>
-            <div class="gauge-group">
-                <div class="gauge-name">Catamount Bridge</div>
-                <div class="data-label">Flow (CFS)</div>
-                <div class="data-value" id="flow-09060799"><span class="loading">—</span></div>
-                <div class="data-sub" id="flow-time-09060799">Seasonal: Mar–Nov</div>
-            </div>
-            <div class="gauge-group">
-                <div class="gauge-name">Nr Kremmling / Pumphouse</div>
-                <div class="data-label">Water Temp</div>
-                <div class="data-value" id="temp-09058000"><span class="loading">—</span></div>
-                <div class="data-sub" id="temp-time-09058000"></div>
-            </div>
-            <div class="gauge-group">
-                <div class="gauge-name">Catamount Bridge</div>
-                <div class="data-label">Water Temp</div>
-                <div class="data-value" id="temp-09060799"><span class="loading">—</span></div>
-                <div class="data-sub" id="temp-time-09060799"></div>
-            </div>
-            <div class="gauge-group">
-                <div class="gauge-name">Nr Kremmling / Pumphouse</div>
-                <div class="data-label">Turbidity</div>
-                <div class="data-value" id="turb-09058000"><span class="loading">—</span></div>
-                <div class="data-sub" id="turb-time-09058000"></div>
-            </div>
-            <div class="gauge-group">
-                <div class="gauge-name">Catamount Bridge</div>
-                <div class="data-label">Turbidity</div>
-                <div class="data-value" id="turb-09060799"><span class="loading">—</span></div>
-                <div class="data-sub" id="turb-time-09060799"></div>
+            <div class="g-row cols-3">
+                <a class="g-name" href="https://waterdata.usgs.gov/monitoring-location/09060799/" target="_blank" rel="noopener" title="USGS gauge 09060799">
+                    <span class="g-title"><span class="dot" id="dot-09060799"></span>Catamount Bridge</span>
+                    <span class="g-where">State Bridge stretch</span>
+                    <span class="g-time" id="time-09060799"></span><span class="g-note">Flow gauge is seasonal (Mar–Nov)</span>
+                </a>
+                <div class="g-stats"><div class="stat"><span class="s-label">Flow</span><span class="s-val" id="flow-09060799"><span class="skel"></span></span><span class="s-trend" id="trend-09060799"></span></div><div class="stat"><span class="s-label">Water</span><span class="s-val" id="temp-09060799"><span class="skel"></span></span></div><div class="stat"><span class="s-label">Turbidity</span><span class="s-val" id="turb-09060799"><span class="skel"></span></span></div></div>
             </div>
         </div>
-        <div class="webcam-bar">
-            <span class="cam-label">📷 No public webcam available</span>
-            <a href="https://waterdata.usgs.gov/monitoring-location/09058000/" target="_blank">USGS Data ↗</a>
-        </div>
-        <div style="display:flex; gap:1px; background:var(--border);">
-            <a class="gauge-link" style="flex:1; border-radius:0 0 0 var(--radius);" href="https://waterdata.usgs.gov/monitoring-location/09058000/" target="_blank">
-                <span class="status-dot live"></span> 09058000 — Kremmling
-            </a>
-            <a class="gauge-link" style="flex:1; border-radius:0 0 var(--radius) 0;" href="https://waterdata.usgs.gov/monitoring-location/09060799/" target="_blank">
-                <span class="status-dot live"></span> 09060799 — Catamount
-            </a>
-        </div>
+        <div class="sec-foot"><span class="no-cam">📷 No public webcam on this stretch</span></div>
     </section>
 
-    <!-- COLORADO RIVER — DOTSERO TO SILT -->
     <section class="river-section" id="co-glenwood">
         <div class="river-header">
-            <span class="river-icon">🏞️</span>
+            <span class="river-icon" aria-hidden="true">🏞️</span>
             <div>
                 <h2>Colorado River</h2>
                 <span class="region">Dotsero → Glenwood Springs → Silt</span>
             </div>
         </div>
-        <div class="weather-bar" id="weather-co-glenwood">
-            <div class="weather-item"><div class="wx-label">Now</div><div class="wx-value" id="wx-co-glenwood-temp">—</div></div>
-            <div class="weather-item"><div class="wx-label">Wind</div><div class="wx-value" id="wx-co-glenwood-wind">—</div></div>
-            <div class="weather-item"><div class="wx-label">Precip</div><div class="wx-value" id="wx-co-glenwood-precip">—</div></div>
-        </div>
-        <div class="multi-gauge">
-            <div class="gauge-group">
-                <div class="gauge-name">Near Dotsero</div>
-                <div class="data-label">Flow (CFS)</div>
-                <div class="data-value" id="flow-09070500"><span class="loading">—</span></div>
-                <div class="data-sub" id="flow-time-09070500"></div>
+        <div class="wx"><span class="wx-i"><span class="wx-k">Air</span><b id="wx-co-glenwood-temp">—</b></span><span class="wx-i"><span class="wx-k">Wind</span><b id="wx-co-glenwood-wind">—</b></span><span class="wx-i"><span class="wx-k">Precip chance</span><b id="wx-co-glenwood-precip">—</b></span></div>
+        <div class="gauges">
+            <div class="g-head cols-3"><span>Gauge</span><span>Flow</span><span>Water</span><span>Turbidity</span></div>
+            <div class="g-row cols-3">
+                <a class="g-name" href="https://waterdata.usgs.gov/monitoring-location/09070500/" target="_blank" rel="noopener" title="USGS gauge 09070500">
+                    <span class="g-title"><span class="dot" id="dot-09070500"></span>Dotsero</span>
+                    <span class="g-where">Near Dotsero</span>
+                    <span class="g-time" id="time-09070500"></span>
+                </a>
+                <div class="g-stats"><div class="stat"><span class="s-label">Flow</span><span class="s-val" id="flow-09070500"><span class="skel"></span></span><span class="s-trend" id="trend-09070500"></span></div><div class="stat"><span class="s-label">Water</span><span class="s-val" id="temp-09070500"><span class="skel"></span></span></div><div class="stat"><span class="s-label">Turbidity</span><span class="s-val" id="turb-09070500"><span class="skel"></span></span></div></div>
             </div>
-            <div class="gauge-group">
-                <div class="gauge-name">Below Glenwood</div>
-                <div class="data-label">Flow (CFS)</div>
-                <div class="data-value" id="flow-09085100"><span class="loading">—</span></div>
-                <div class="data-sub" id="flow-time-09085100"></div>
-            </div>
-            <div class="gauge-group">
-                <div class="gauge-name">Near Dotsero</div>
-                <div class="data-label">Water Temp</div>
-                <div class="data-value" id="temp-09070500"><span class="loading">—</span></div>
-                <div class="data-sub" id="temp-time-09070500"></div>
-            </div>
-            <div class="gauge-group">
-                <div class="gauge-name">Below Glenwood</div>
-                <div class="data-label">Water Temp</div>
-                <div class="data-value" id="temp-09085100"><span class="loading">—</span></div>
-                <div class="data-sub" id="temp-time-09085100"></div>
-            </div>
-            <div class="gauge-group">
-                <div class="gauge-name">Near Dotsero</div>
-                <div class="data-label">Turbidity</div>
-                <div class="data-value" id="turb-09070500"><span class="loading">—</span></div>
-                <div class="data-sub" id="turb-time-09070500"></div>
-            </div>
-            <div class="gauge-group">
-                <div class="gauge-name">Below Glenwood</div>
-                <div class="data-label">Turbidity</div>
-                <div class="data-value" style="font-size:1rem; color:var(--text-muted);">No sensor</div>
-                <div class="data-sub"></div>
+            <div class="g-row cols-3">
+                <a class="g-name" href="https://waterdata.usgs.gov/monitoring-location/09085100/" target="_blank" rel="noopener" title="USGS gauge 09085100">
+                    <span class="g-title"><span class="dot" id="dot-09085100"></span>Below Glenwood</span>
+                    <span class="g-where">Glenwood Springs</span>
+                    <span class="g-time" id="time-09085100"></span>
+                </a>
+                <div class="g-stats"><div class="stat"><span class="s-label">Flow</span><span class="s-val" id="flow-09085100"><span class="skel"></span></span><span class="s-trend" id="trend-09085100"></span></div><div class="stat"><span class="s-label">Water</span><span class="s-val" id="temp-09085100"><span class="skel"></span></span></div><div class="stat"><span class="s-label">Turbidity</span><span class="s-val"><span class="na" title="No sensor at this gauge">–</span></span></div></div>
             </div>
         </div>
-        <div class="webcam-bar">
-            <span class="cam-label">📷 USGS Cam — Colorado River at Glenwood</span>
-            <a href="https://apps.usgs.gov/hivis/camera/CO_Colorado_River_above_Roaring_Fork_River_at_Glenwood_Springs" target="_blank">View Cam ↗</a>
-        </div>
-        <div style="display:flex; gap:1px; background:var(--border);">
-            <a class="gauge-link" style="flex:1; border-radius:0 0 0 var(--radius);" href="https://waterdata.usgs.gov/monitoring-location/09070500/" target="_blank">
-                <span class="status-dot live"></span> 09070500 — Dotsero
-            </a>
-            <a class="gauge-link" style="flex:1; border-radius:0 0 var(--radius) 0;" href="https://waterdata.usgs.gov/monitoring-location/09085100/" target="_blank">
-                <span class="status-dot live"></span> 09085100 — Below Glenwood
-            </a>
-        </div>
+        <div class="sec-foot"><a class="cam-btn" href="https://apps.usgs.gov/hivis/camera/CO_Colorado_River_above_Roaring_Fork_River_at_Glenwood_Springs" target="_blank" rel="noopener">📷 USGS cam: Colorado River at Glenwood <span aria-hidden="true">↗</span></a></div>
     </section>
 
-    <!-- ROARING FORK -->
     <section class="river-section" id="roaring-fork">
         <div class="river-header">
-            <span class="river-icon">🎣</span>
+            <span class="river-icon" aria-hidden="true">🎣</span>
             <div>
                 <h2>Roaring Fork River</h2>
-                <span class="region">Carbondale → Glenwood Springs (Lower Roaring Fork)</span>
+                <span class="region">Carbondale → Glenwood Springs (Lower Fork)</span>
             </div>
         </div>
-        <div class="weather-bar" id="weather-roaring-fork">
-            <div class="weather-item"><div class="wx-label">Carbondale</div><div class="wx-value" id="wx-roaring-fork-temp">—</div></div>
-            <div class="weather-item"><div class="wx-label">GWS Now</div><div class="wx-value" id="wx-roaring-fork-temp2">—</div></div>
-            <div class="weather-item"><div class="wx-label">Wind</div><div class="wx-value" id="wx-roaring-fork-wind">—</div></div>
-            <div class="weather-item"><div class="wx-label">Precip</div><div class="wx-value" id="wx-roaring-fork-precip">—</div></div>
-        </div>
-        <div class="multi-gauge">
-            <div class="gauge-group">
-                <div class="gauge-name">Nr Emma / Carbondale</div>
-                <div class="data-label">Flow (CFS)</div>
-                <div class="data-value" id="flow-09081000"><span class="loading">—</span></div>
-                <div class="data-sub" id="flow-time-09081000"></div>
+        <div class="wx"><span class="wx-i"><span class="wx-k">Carbondale</span><b id="wx-roaring-fork-temp">—</b></span><span class="wx-i"><span class="wx-k">Glenwood</span><b id="wx-roaring-fork-temp2">—</b></span><span class="wx-i"><span class="wx-k">Wind</span><b id="wx-roaring-fork-wind">—</b></span><span class="wx-i"><span class="wx-k">Precip chance</span><b id="wx-roaring-fork-precip">—</b></span></div>
+        <div class="gauges">
+            <div class="g-head cols-3"><span>Gauge</span><span>Flow</span><span>Water</span><span>Turbidity</span></div>
+            <div class="g-row cols-3">
+                <a class="g-name" href="https://waterdata.usgs.gov/monitoring-location/09081000/" target="_blank" rel="noopener" title="USGS gauge 09081000">
+                    <span class="g-title"><span class="dot" id="dot-09081000"></span>Carbondale</span>
+                    <span class="g-where">Near Emma</span>
+                    <span class="g-time" id="time-09081000"></span>
+                </a>
+                <div class="g-stats"><div class="stat"><span class="s-label">Flow</span><span class="s-val" id="flow-09081000"><span class="skel"></span></span><span class="s-trend" id="trend-09081000"></span></div><div class="stat"><span class="s-label">Water</span><span class="s-val" id="temp-09081000"><span class="skel"></span></span></div><div class="stat"><span class="s-label">Turbidity</span><span class="s-val"><span class="na" title="No sensor at this gauge">–</span></span></div></div>
             </div>
-            <div class="gauge-group">
-                <div class="gauge-name">At Glenwood Springs</div>
-                <div class="data-label">Flow (CFS)</div>
-                <div class="data-value" id="flow-09085000"><span class="loading">—</span></div>
-                <div class="data-sub" id="flow-time-09085000"></div>
-            </div>
-            <div class="gauge-group">
-                <div class="gauge-name">Nr Emma / Carbondale</div>
-                <div class="data-label">Water Temp</div>
-                <div class="data-value" id="temp-09081000"><span class="loading">—</span></div>
-                <div class="data-sub" id="temp-time-09081000"></div>
-            </div>
-            <div class="gauge-group">
-                <div class="gauge-name">At Glenwood Springs</div>
-                <div class="data-label">Water Temp</div>
-                <div class="data-value" id="temp-09085000"><span class="loading">—</span></div>
-                <div class="data-sub" id="temp-time-09085000"></div>
-            </div>
-            <div class="gauge-group">
-                <div class="gauge-name">Nr Emma / Carbondale</div>
-                <div class="data-label">Turbidity</div>
-                <div class="data-value" style="font-size:1rem; color:var(--text-muted);">No sensor</div>
-                <div class="data-sub"></div>
-            </div>
-            <div class="gauge-group">
-                <div class="gauge-name">At Glenwood Springs</div>
-                <div class="data-label">Turbidity</div>
-                <div class="data-value" id="turb-09085000"><span class="loading">—</span></div>
-                <div class="data-sub" id="turb-time-09085000"></div>
+            <div class="g-row cols-3">
+                <a class="g-name" href="https://waterdata.usgs.gov/monitoring-location/09085000/" target="_blank" rel="noopener" title="USGS gauge 09085000">
+                    <span class="g-title"><span class="dot" id="dot-09085000"></span>Glenwood Springs</span>
+                    <span class="g-where">At Glenwood</span>
+                    <span class="g-time" id="time-09085000"></span>
+                </a>
+                <div class="g-stats"><div class="stat"><span class="s-label">Flow</span><span class="s-val" id="flow-09085000"><span class="skel"></span></span><span class="s-trend" id="trend-09085000"></span></div><div class="stat"><span class="s-label">Water</span><span class="s-val" id="temp-09085000"><span class="skel"></span></span></div><div class="stat"><span class="s-label">Turbidity</span><span class="s-val" id="turb-09085000"><span class="skel"></span></span></div></div>
             </div>
         </div>
-        <div class="webcam-bar">
-            <span class="cam-label">📷 USGS Cam — Roaring Fork at Glenwood</span>
-            <a href="https://apps.usgs.gov/hivis/camera/CO_Roaring_Fork_River_at_Glenwood_Springs" target="_blank">View Cam ↗</a>
-        </div>
-        <div style="display:flex; gap:1px; background:var(--border);">
-            <a class="gauge-link" style="flex:1; border-radius:0 0 0 var(--radius);" href="https://waterdata.usgs.gov/monitoring-location/09081000/" target="_blank">
-                <span class="status-dot live"></span> 09081000 — Near Emma
-            </a>
-            <a class="gauge-link" style="flex:1; border-radius:0 0 var(--radius) 0;" href="https://waterdata.usgs.gov/monitoring-location/09085000/" target="_blank">
-                <span class="status-dot live"></span> 09085000 — At Glenwood
-            </a>
-        </div>
+        <div class="sec-foot"><a class="cam-btn" href="https://apps.usgs.gov/hivis/camera/CO_Roaring_Fork_River_at_Glenwood_Springs" target="_blank" rel="noopener">📷 USGS cam: Roaring Fork at Glenwood <span aria-hidden="true">↗</span></a></div>
     </section>
 
-    <!-- YAMPA RIVER -->
     <section class="river-section" id="yampa">
         <div class="river-header">
-            <span class="river-icon">🐟</span>
+            <span class="river-icon" aria-hidden="true">🐟</span>
             <div>
                 <h2>Yampa River</h2>
                 <span class="region">Stagecoach Tailwater → Steamboat / Chuck Lewis SWA</span>
             </div>
         </div>
-        <div class="weather-bar" id="weather-yampa">
-            <div class="weather-item"><div class="wx-label">Now</div><div class="wx-value" id="wx-yampa-temp">—</div></div>
-            <div class="weather-item"><div class="wx-label">Wind</div><div class="wx-value" id="wx-yampa-wind">—</div></div>
-            <div class="weather-item"><div class="wx-label">Precip</div><div class="wx-value" id="wx-yampa-precip">—</div></div>
-        </div>
-        <div class="multi-gauge">
-            <div class="gauge-group">
-                <div class="gauge-name">Stagecoach Tailwater</div>
-                <div class="data-label">Flow (CFS)</div>
-                <div class="data-value" id="flow-09237500"><span class="loading">—</span></div>
-                <div class="data-sub" id="flow-time-09237500"></div>
+        <div class="wx"><span class="wx-i"><span class="wx-k">Air</span><b id="wx-yampa-temp">—</b></span><span class="wx-i"><span class="wx-k">Wind</span><b id="wx-yampa-wind">—</b></span><span class="wx-i"><span class="wx-k">Precip chance</span><b id="wx-yampa-precip">—</b></span></div>
+        <div class="gauges">
+            <div class="g-head cols-2"><span>Gauge</span><span>Flow</span><span>Water</span></div>
+            <div class="g-row cols-2">
+                <a class="g-name" href="https://waterdata.usgs.gov/monitoring-location/09237500/" target="_blank" rel="noopener" title="USGS gauge 09237500">
+                    <span class="g-title"><span class="dot" id="dot-09237500"></span>Stagecoach Tailwater</span>
+                    <span class="g-where">Below the reservoir</span>
+                    <span class="g-time" id="time-09237500"></span>
+                </a>
+                <div class="g-stats"><div class="stat"><span class="s-label">Flow</span><span class="s-val" id="flow-09237500"><span class="skel"></span></span><span class="s-trend" id="trend-09237500"></span></div><div class="stat"><span class="s-label">Water</span><span class="s-val" id="temp-09237500"><span class="skel"></span></span></div></div>
             </div>
-            <div class="gauge-group">
-                <div class="gauge-name">Steamboat / Chuck Lewis</div>
-                <div class="data-label">Flow (CFS)</div>
-                <div class="data-value" id="flow-09239500"><span class="loading">—</span></div>
-                <div class="data-sub" id="flow-time-09239500"></div>
-            </div>
-            <div class="gauge-group">
-                <div class="gauge-name">Stagecoach Tailwater</div>
-                <div class="data-label">Water Temp</div>
-                <div class="data-value" id="temp-09237500"><span class="loading">—</span></div>
-                <div class="data-sub" id="temp-time-09237500"></div>
-            </div>
-            <div class="gauge-group">
-                <div class="gauge-name">Steamboat / Chuck Lewis</div>
-                <div class="data-label">Water Temp</div>
-                <div class="data-value" id="temp-09239500"><span class="loading">—</span></div>
-                <div class="data-sub" id="temp-time-09239500"></div>
+            <div class="g-row cols-2">
+                <a class="g-name" href="https://waterdata.usgs.gov/monitoring-location/09239500/" target="_blank" rel="noopener" title="USGS gauge 09239500">
+                    <span class="g-title"><span class="dot" id="dot-09239500"></span>Steamboat Springs</span>
+                    <span class="g-where">Chuck Lewis SWA</span>
+                    <span class="g-time" id="time-09239500"></span>
+                </a>
+                <div class="g-stats"><div class="stat"><span class="s-label">Flow</span><span class="s-val" id="flow-09239500"><span class="skel"></span></span><span class="s-trend" id="trend-09239500"></span></div><div class="stat"><span class="s-label">Water</span><span class="s-val" id="temp-09239500"><span class="skel"></span></span></div></div>
             </div>
         </div>
-        <div class="webcam-bar">
-            <span class="cam-label">📷 USGS Cam — Yampa at 5th St Bridge</span>
-            <a href="https://www.usgs.gov/media/webcams/yampa-river-5th-street-bridge-steamboat-springs-co-upstream-09239500" target="_blank">View Cam ↗</a>
-        </div>
-        <div style="display:flex; gap:1px; background:var(--border);">
-            <a class="gauge-link" style="flex:1; border-radius:0 0 0 var(--radius);" href="https://waterdata.usgs.gov/monitoring-location/09237500/" target="_blank">
-                <span class="status-dot live"></span> 09237500 — Below Stagecoach
-            </a>
-            <a class="gauge-link" style="flex:1; border-radius:0 0 var(--radius) 0;" href="https://waterdata.usgs.gov/monitoring-location/09239500/" target="_blank">
-                <span class="status-dot live"></span> 09239500 — At Steamboat
-            </a>
-        </div>
+        <div class="sec-foot"><a class="cam-btn" href="https://www.usgs.gov/media/webcams/yampa-river-5th-street-bridge-steamboat-springs-co-upstream-09239500" target="_blank" rel="noopener">📷 USGS cam: Yampa at 5th St Bridge <span aria-hidden="true">↗</span></a></div>
     </section>
 
 </main>
 
 <footer class="footer">
+    <p class="legend"><b>cfs</b> = cubic feet per second of flow · <b>FNU</b> = turbidity (higher is muddier) · ▲▼ = flow rising or dropping · – = no sensor at that gauge<br>
+        <span class="dot fresh"></span>updated in the last 3 hrs <span class="dot old"></span>older reading (greyed if over a day old) <span class="dot off"></span>no current reading · Tap a gauge name for its USGS page</p>
     <p>Data from <a href="https://waterdata.usgs.gov/" target="_blank">USGS Water Data</a> &amp; <a href="https://www.weather.gov/" target="_blank">National Weather Service</a></p>
-    <p style="margin-top:4px;">Auto-refreshes every 15 minutes · Built for river guides</p>
-    <p style="margin-top:4px;">© 2026 CO Headwaters Report</p>
-    <p style="margin-top:6px;"><span class="made-in-co">
+    <p>Auto-refreshes every 15 minutes · Built for river guides</p>
+    <p>© 2026 CO Headwaters Report</p>
+    <p><span class="made-in-co">
         <svg viewBox="0 0 60 40" aria-hidden="true">
             <rect width="60" height="40" fill="#1d4f91"/>
             <rect y="13.33" width="60" height="13.34" fill="#ffffff"/>
@@ -801,8 +601,8 @@
             <path d="M31.2 6.9 A16 16 0 1 0 31.2 33.1 L27.7 28.2 A10 10 0 1 1 27.7 11.8 Z" fill="#BF0A30"/>
         </svg>
         Made in Colorado</span></p>
-    <p style="margin-top:6px;">More from the valley: <a href="https://gypsumoutside.com" target="_blank" rel="noopener">Gypsum Outside</a>, the outdoor guide to Gypsum, Colorado &middot; <a href="https://vailvalleyreport.com" target="_blank" rel="noopener">Vail Valley Report</a>, live valley weather and snow</p>
-    <p style="margin-top:4px;">Built by <a href="https://dobleai.com" target="_blank" rel="noopener">Doble AI</a></p>
+    <p>More from the valley: <a href="https://gypsumoutside.com" target="_blank" rel="noopener">Gypsum Outside</a>, the outdoor guide to Gypsum, Colorado &middot; <a href="https://vailvalleyreport.com" target="_blank" rel="noopener">Vail Valley Report</a>, live valley weather and snow</p>
+    <p>Built by <a href="https://dobleai.com" target="_blank" rel="noopener">Doble AI</a></p>
 </footer>
 
 <script>
@@ -993,9 +793,31 @@
 
     function fmtGaugeTime(iso) {
         const dt = new Date(iso);
-        return isNaN(dt.getTime())
-            ? ''
-            : dt.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+        if (isNaN(dt.getTime())) return '';
+        const time = dt.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+        // Older than today: say which day, so a stale reading can't pass for a fresh one.
+        return dt.toDateString() === new Date().toDateString()
+            ? time
+            : `${dt.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}, ${time}`;
+    }
+
+    // Headline gauge per river for the sticky strip: first gauge in
+    // this order with a current flow reading wins.
+    const GLANCE = [
+        { id: 'eagle',        order: [['09067020','Avon / Edwards'], ['09070000','Below Gypsum'], ['394220106431500','Wolcott'], ['09064600','Minturn']] },
+        { id: 'upper-co',     order: [['09058000','Kremmling'], ['09060799','Catamount']] },
+        { id: 'co-glenwood',  order: [['09070500','Dotsero'], ['09085100','Below Glenwood']] },
+        { id: 'roaring-fork', order: [['09085000','Glenwood Springs'], ['09081000','Carbondale']] },
+        { id: 'yampa',        order: [['09239500','Steamboat'], ['09237500','Stagecoach']] }
+    ];
+    const FRESH_MS = 3 * 60 * 60 * 1000;
+    const NONE = '<span class="none">No reading</span>';
+
+    // A reading more than a day old is shown greyed out, with its date.
+    function setReading(id, html, time) {
+        setElement(id, html);
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle('stale', !!time && Date.now() - new Date(time) > 24 * 3600 * 1000);
     }
 
     function renderUSGS(snapshot) {
@@ -1004,6 +826,7 @@
             USGS_SITES.forEach(site => {
                 setElement(`flow-${site}`, '<span class="error-msg">Unavailable</span>');
                 setElement(`temp-${site}`, '<span class="error-msg">Unavailable</span>');
+                setElement(`trend-${site}`, '');
             });
             TURBIDITY_SITES.forEach(site => {
                 setElement(`turb-${site}`, '<span class="error-msg">Unavailable</span>');
@@ -1017,47 +840,84 @@
         const { readings, trends } = snapshot;
 
         USGS_SITES.forEach(site => {
+            const times = [];
             const flow = readings[`${site}:00060`];
             if (!flow) {
-                setElement(`flow-${site}`, '<span class="error-msg">No data</span>');
+                setElement(`flow-${site}`, NONE);
+                setElement(`trend-${site}`, '');
             } else if (flow.value < 0) {
-                setElement(`flow-${site}`, '<span class="error-msg">Ice/No Data</span>');
-                setElement(`flow-time-${site}`, `Updated ${fmtGaugeTime(flow.time)}`);
+                setElement(`flow-${site}`, '<span class="none">Ice / no data</span>');
+                setElement(`trend-${site}`, '');
+                times.push(flow.time);
             } else {
                 const trend = trends[site];
-                const trendHtml = trend === 'up' ? '<span class="trend trend-up">▲</span>'
-                    : trend === 'down' ? '<span class="trend trend-down">▼</span>'
-                    : '<span class="trend trend-stable">●</span>';
-                setElement(`flow-${site}`, `${Math.round(flow.value).toLocaleString()} <span class="unit">cfs</span>${trendHtml}`);
-                setElement(`flow-time-${site}`, `Updated ${fmtGaugeTime(flow.time)}`);
+                setReading(`flow-${site}`, `${Math.round(flow.value).toLocaleString()}<span class="unit">cfs</span>`, flow.time);
+                const tEl = document.getElementById(`trend-${site}`);
+                if (tEl) {
+                    tEl.className = 's-trend' + (trend ? ' ' + trend : '');
+                    tEl.textContent = trend === 'up' ? '▲ rising' : trend === 'down' ? '▼ dropping' : trend === 'stable' ? 'steady' : '';
+                }
+                times.push(flow.time);
             }
 
             const temp = readings[`${site}:00010`];
             if (!temp || temp.value < -50) {
-                setElement(`temp-${site}`, '<span style="color:var(--text-muted); font-size:0.9rem;">Not reported</span>');
+                setElement(`temp-${site}`, NONE);
             } else {
-                setElement(`temp-${site}`, `${(temp.value * 9 / 5 + 32).toFixed(1)}<span class="unit">°F</span>`);
-                setElement(`temp-time-${site}`, `Updated ${fmtGaugeTime(temp.time)}`);
+                setReading(`temp-${site}`, `${(temp.value * 9 / 5 + 32).toFixed(1)}<span class="unit">°F</span>`, temp.time);
+                times.push(temp.time);
+            }
+
+            if (TURBIDITY_SITES.includes(site)) {
+                const turb = readings[`${site}:63680`];
+                if (!turb || turb.value < 0) {
+                    setElement(`turb-${site}`, NONE);
+                } else {
+                    setReading(`turb-${site}`, `${turb.value.toFixed(1)}<span class="unit">FNU</span>`, turb.time);
+                    times.push(turb.time);
+                }
+            }
+
+            // One "updated" time and status dot per gauge, from its newest reading.
+            const newest = times.map(t => new Date(t)).filter(d => !isNaN(d)).sort((a, b) => b - a)[0];
+            const dot = document.getElementById(`dot-${site}`);
+            if (newest) {
+                setElement(`time-${site}`, `Updated ${fmtGaugeTime(newest)}`);
+                if (dot) dot.className = 'dot ' + (Date.now() - newest < FRESH_MS ? 'fresh' : 'old');
+            } else {
+                setElement(`time-${site}`, '');
+                if (dot) dot.className = 'dot off';
             }
         });
 
-        TURBIDITY_SITES.forEach(site => {
-            const turb = readings[`${site}:63680`];
-            if (!turb || turb.value < 0) {
-                setElement(`turb-${site}`, '<span class="error-msg">No data</span>');
+        GLANCE.forEach(river => {
+            const hit = river.order.find(([site]) => {
+                const f = readings[`${site}:00060`];
+                return f && f.value >= 0;
+            });
+            if (hit) {
+                const v = readings[`${hit[0]}:00060`].value;
+                setElement(`gl-${river.id}`, `${Math.round(v).toLocaleString()}<small>cfs</small>`);
+                setElement(`gl-${river.id}-where`, `at ${hit[1]}`);
             } else {
-                setElement(`turb-${site}`, `${turb.value.toFixed(1)} <span class="unit">FNU</span>`);
-                setElement(`turb-time-${site}`, `Updated ${fmtGaugeTime(turb.time)}`);
+                setElement(`gl-${river.id}`, '—');
+                setElement(`gl-${river.id}-where`, 'no flow reading');
             }
         });
     }
 
     // ─── NWS WEATHER ─────────────────────────────────────────────────
+    function fetchT(url, opts, ms = 10000) {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), ms);
+        return fetch(url, { ...opts, signal: ctrl.signal }).finally(() => clearTimeout(timer));
+    }
+
     async function fetchWeather(loc) {
         const headers = { 'User-Agent': 'COHeadwatersReport (coheadwatersreport.com)' };
         try {
             // Step 1: Get grid point info
-            const pointsResp = await fetch(`https://api.weather.gov/points/${loc.lat},${loc.lon}`, { headers });
+            const pointsResp = await fetchT(`https://api.weather.gov/points/${loc.lat},${loc.lon}`, { headers });
             if (!pointsResp.ok) throw new Error(`NWS points error: ${pointsResp.status}`);
             const pointsData = await pointsResp.json();
             const stationsUrl = pointsData.properties?.observationStations;
@@ -1071,7 +931,7 @@
             // Step 2: Try to get current observation from nearest station
             if (stationsUrl) {
                 try {
-                    const stationsResp = await fetch(stationsUrl, { headers });
+                    const stationsResp = await fetchT(stationsUrl, { headers });
                     if (stationsResp.ok) {
                         const stationsData = await stationsResp.json();
                         // Try up to 3 nearest stations in case first has no data
@@ -1080,7 +940,7 @@
                             const stationId = station?.properties?.stationIdentifier;
                             if (!stationId) continue;
                             try {
-                                const obsResp = await fetch(`https://api.weather.gov/stations/${stationId}/observations/latest`, { headers });
+                                const obsResp = await fetchT(`https://api.weather.gov/stations/${stationId}/observations/latest`, { headers });
                                 if (!obsResp.ok) continue;
                                 const obsData = await obsResp.json();
                                 const obs = obsData.properties;
@@ -1107,7 +967,7 @@
             let precipChance = '—';
             if (forecastUrl) {
                 try {
-                    const forecastResp = await fetch(forecastUrl, { headers });
+                    const forecastResp = await fetchT(forecastUrl, { headers });
                     if (forecastResp.ok) {
                         const forecastData = await forecastResp.json();
                         const period = forecastData.properties?.periods?.[0];
@@ -1169,11 +1029,7 @@
 
         if (wx) {
             if (tempEl) tempEl.textContent = wx.temp;
-            if (windEl) {
-                windEl.textContent = wx.wind;
-                windEl.insertAdjacentHTML('afterend',
-                    `<div class="wx-detail">${wx.windDir}</div>`);
-            }
+            if (windEl) windEl.textContent = wx.windDir ? `${wx.wind} ${wx.windDir}` : wx.wind;
             if (precipEl) precipEl.textContent = wx.precip;
         } else {
             if (tempEl) tempEl.textContent = '—';
@@ -1202,28 +1058,41 @@
 
     // ─── NAV HIGHLIGHTING ────────────────────────────────────────────
     function setupNavHighlighting() {
-        const sections = document.querySelectorAll('.river-section');
-        const navLinks = document.querySelectorAll('.river-nav a');
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    navLinks.forEach(link => link.classList.remove('active'));
-                    const activeLink = document.querySelector(`.river-nav a[href="#${entry.target.id}"]`);
-                    if (activeLink) activeLink.classList.add('active');
-                }
+        const nav = document.getElementById('riverNav');
+        const sections = [...document.querySelectorAll('.river-section')];
+        const links = [...nav.querySelectorAll('a')];
+        let current = null;
+        function update() {
+            const line = nav.getBoundingClientRect().bottom + 24;
+            const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+            let active = sections[0];
+            if (atBottom && window.innerWidth < 1100) {
+                active = sections[sections.length - 1];
+            } else {
+                // Lowest section that has reached the strip; on side-by-side
+                // desktop rows a tie goes to the left (earlier) river.
+                let best = -Infinity;
+                sections.forEach(s => {
+                    const top = s.getBoundingClientRect().top;
+                    if (top <= line && top > best + 1) { best = top; active = s; }
+                });
+            }
+            if (active === current) return;
+            current = active;
+            links.forEach(a => {
+                const on = a.getAttribute('href') === '#' + active.id;
+                a.classList.toggle('active', on);
+                if (on) nav.scrollTo({ left: a.offsetLeft - 12, behavior: 'smooth' });
             });
-        }, { rootMargin: '-120px 0px -60% 0px' });
-
-        sections.forEach(section => observer.observe(section));
+        }
+        window.addEventListener('scroll', update, { passive: true });
+        window.addEventListener('resize', update);
+        update();
     }
 
     // ─── MAIN ────────────────────────────────────────────────────────
     window.refreshAll = async function() {
         document.getElementById('lastUpdated').textContent = 'Refreshing...';
-
-        // Clear old wind direction details to avoid duplicates
-        document.querySelectorAll('.wx-detail').forEach(el => el.remove());
 
         await Promise.all([fetchUSGSData(), fetchAllWeather()]);
         updateTimestamp();
